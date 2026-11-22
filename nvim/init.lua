@@ -109,6 +109,7 @@ ayu.colorscheme()
 -- lsp
 vim.lsp.enable('clangd')
 vim.lsp.enable('pyright')
+vim.lsp.enable('rust_analyzer')
 
 local function toggle_diagnostic()
   if vim.b.enable_diagnostic then
