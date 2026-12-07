@@ -170,25 +170,6 @@ vim.keymap.set('n', '<Space>f', fzflua.files)
 vim.keymap.set('n', '<Space>.', function() fzflua.files({ cwd = vim.fn.expand('%:h') }) end)
 vim.keymap.set('n', '<Space>b', function() fzflua.buffers({ sort_lastused = false }) end)
 
--- gnupg
-local function pwgen(len)
-  len = len or 16
-  local out = vim.fn.system({'pwgen', '-s', len, 1})
-  if vim.v.shell_error ~= 0 then
-    vim.api.nvim_err_writeln(out)
-    return
-  end
-  return out:gsub('%s', '')
-end
-
-vim.api.nvim_create_autocmd('User', {
-  group = 'VimRC',
-  pattern = 'GnuPG',
-  callback = function(ev)
-    vim.keymap.set('i', '<C-K>', pwgen, { expr = true, buffer = ev.buf })
-  end,
-})
-
 -- Copilot
 -- vim.keymap.set('i', '<C-K>', '<Plug>(copilot-suggest)')
 -- vim.g.copilot_filetypes = {
