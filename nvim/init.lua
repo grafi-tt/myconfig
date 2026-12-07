@@ -175,3 +175,10 @@ vim.keymap.set('n', '<Space>b', function() fzflua.buffers({ sort_lastused = fals
 -- vim.g.copilot_filetypes = {
 --   ['*'] = false,
 -- }
+
+-- HIP
+vim.filetype.add({
+  extension = {
+    hip = 'cpp',
+  },
+})
